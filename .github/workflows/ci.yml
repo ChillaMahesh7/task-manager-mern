@@ -6,7 +6,7 @@ on:
 
 jobs:
   frontendTest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: frontend
@@ -14,17 +14,19 @@ jobs:
       - name: Checkout Frontend Code
         uses: actions/checkout@v4
       - name: Setup Node
-        uses: action/setup-node@v4
+        uses: actions/setup-node@v4
         with:
-          node-version:'22.x'
+          node-version: '22.x'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm install
       - name: Test Frontend
         run: npm test
+      - name: Build Frontend
+        run: npm run build
   backendTesting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: backend
@@ -32,12 +34,12 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
       - name: Setup Node
-        uses: action/setup-node@v4
+        uses: actions/setup-node@v4
+        with:
+          node-version:'22.x'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
       - name: Install dependencies
         run: npm install
       - name: Test backend
         run: npm test
-      
-      
-
-
